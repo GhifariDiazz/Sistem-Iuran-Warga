@@ -61,6 +61,7 @@
                            class="btn btn-sm btn-info">
                             <i class="bi bi-eye"></i> Lihat
                         </a>
+                        
                     </td>
                 </tr>
                 <?php endforeach; ?>
@@ -76,7 +77,11 @@
                             Rp<?= number_format($totalSeluruhHutang, 0, ',', '.') ?>
                         </span>
                     </td>
-                    <td></td>
+                    <td>
+                        <a href="<?= BASEURL ?>/admin/buatTagihan" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Kembali
+                        </a>
+                    </td>
                 </tr>
             </tfoot>
         </table>

@@ -1,14 +1,47 @@
 
 <div class="card shadow-sm p-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h3 class="fw-bold mb-0">Detail Tagihan Warga</h3>
-            <p class="text-muted mb-0">No Rumah: <strong><?= $data['warga']['no_rumah'] ?></strong></p>
-        </div>
-        <a href="<?= BASEURL ?>/admin/tagihan" class="btn btn-secondary">
-            <i class="bi bi-arrow-left"></i> Kembali
-        </a>
-    </div>
+    <h4 class="fw-bold mb-3">
+        Tagihan Warga - No Rumah <?= $data['warga']['no_rumah']; ?>
+    </h4>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Nama Iuran</th>
+                <th>Tagihan</th>
+                <th>Dibayar</th>
+                <th>Sisa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php 
+            $total = 0;
+            foreach ($data['tagihan'] as $t): 
+                $sisa = $t['jumlah'] - $t['bayar'];
+                $total += $sisa;
+            ?>
+            <tr>
+                <td><?= $t['nama_iuran']; ?></td>
+                <td>Rp<?= number_format($t['jumlah'],0,',','.'); ?></td>
+                <td>Rp<?= number_format($t['bayar'],0,',','.'); ?></td>
+                <td class="<?= $sisa > 0 ? 'text-danger fw-bold' : 'text-success'; ?>">
+                    Rp<?= number_format($sisa,0,',','.'); ?>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+        <tfoot>
+            <tr class="table-secondary fw-bold">
+                <td colspan="3">Total Sisa Tagihan</td>
+                <td>Rp<?= number_format($total,0,',','.'); ?></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a href="<?= BASEURL ?>/admin/tagihan" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Kembali
+    </a>
+</div>
 
     <!-- Informasi Warga -->
     <div class="row mb-4">

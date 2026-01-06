@@ -27,6 +27,11 @@
                 <i class="bi bi-pencil me-2"></i> Buat Manual
             </button>
         </li>
+        <a href="<?= BASEURL ?>/admin/tagihan"
+        class="btn btn-info">
+        <i class="bi bi-eye"></i> Lihat Tagihan Warga
+        </a>
+
     </ul>
 
     <div class="tab-content">

@@ -100,8 +100,6 @@ class Warga extends Controller
             'total_iuran'  => $total_iuran,
             'total_bayar'  => $total_bayar,
             'hutang'       => $total_iuran - $total_bayar
-
-            
         ];
 
         $content = $this->view('warga/tagihan', $data, true);

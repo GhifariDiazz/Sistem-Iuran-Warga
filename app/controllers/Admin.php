@@ -161,24 +161,31 @@ class Admin extends Controller
     }
 
     // Halaman detail tagihan satu warga
-    public function detailTagihan($id)
-    {
-        $this->onlyAdmin();
+    public function detailTagihan($id_warga)
+{
+    $this->onlyAdmin();
 
-        $wargaModel = $this->model('WargaModel');
-        $pembayaranModel = $this->model('PembayaranModel');
-
-        $data['title'] = "Detail Tagihan Warga";
-        $data['warga'] = $wargaModel->getById($id);
-        $data['detail'] = $pembayaranModel->getTagihanWarga($id);
-
-        $content = $this->view('admin/tagihan/detailTagihan', $data, true);
-
-        $this->view('layouts/admin', [
-            'title' => $data['title'],
-            'content' => $content
-        ]);
+    if (!$id_warga) {
+        header("Location: " . BASEURL . "/admin/tagihan");
+        exit;
     }
+
+    $tagihanModel = $this->model('TagihanModel');
+
+    $data = [
+        'title'   => 'Tagihan Warga',
+        'tagihan' => $tagihanModel->getTagihanByWarga($id_warga),
+        'warga'   => $tagihanModel->getWargaById($id_warga)
+    ];
+
+    $content = $this->view('admin/tagihan/detailTagihan', $data, true);
+
+    $this->view('layouts/admin', [
+        'title'   => $data['title'],
+        'content' => $content
+    ]);
+}
+
 
     // ======================================================================
     // 6. FORM BUAT TAGIHAN BARU
