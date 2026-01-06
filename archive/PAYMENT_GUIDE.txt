@@ -1,0 +1,199 @@
+🛒 PANDUAN PEMBAYARAN TAGIHAN WARGA
+===================================
+
+✅ FITUR PEMBAYARAN SUDAH LENGKAP!
+
+Halaman "Tagihan Saya" sekarang dilengkapi dengan fitur pembayaran yang terintegrasi dengan Midtrans.
+
+════════════════════════════════════════════════════════════════
+
+📋 CARA MEMBAYAR TAGIHAN:
+
+1. Login sebagai WARGA
+   └─ Username: andri, udin, atau adien
+   └─ Password: password123
+
+2. Buka menu "Tagihan Saya"
+   └─ Akan melihat tabel tagihan dengan kolom checkbox
+
+3. PILIH TAGIHAN UNTUK DIBAYAR
+   └─ Centang checkbox untuk tagihan yang ingin dibayar
+   └─ Atau klik "Select All" untuk pilih semua
+   └─ Hanya tagihan dengan status "Belum Bayar" bisa dipilih
+
+4. ISI EMAIL NOTIFIKASI
+   └─ Masukkan email untuk menerima notifikasi pembayaran
+   └─ Email ini akan menerima bukti pembayaran dari Midtrans
+
+5. KLIK "BAYAR TAGIHAN TERPILIH"
+   └─ Tombol akan otomatis disable jika tidak ada tagihan terpilih
+   └─ Akan redirect ke halaman checkout
+
+6. HALAMAN CHECKOUT
+   └─ Tampilkan ringkasan pembayaran
+   └─ Tampilkan metode pembayaran yang tersedia
+   └─ Klik "Lanjut Pembayaran" untuk masuk ke Midtrans Snap
+
+7. PILIH METODE PEMBAYARAN DI MIDTRANS
+   └─ Transfer Bank (BCA, Mandiri, BNI, dll)
+   └─ E-Wallet (GCash, OVO, DANA, LinkAja)
+   └─ Kartu Kredit & Cicilan
+   └─ QRIS, Virtual Account, dll
+
+8. SELESAIKAN PEMBAYARAN
+   └─ Ikuti instruksi Midtrans untuk metode yang dipilih
+   └─ Setelah sukses, akan redirect ke halaman dashboard
+
+════════════════════════════════════════════════════════════════
+
+🧪 TEST PAYMENT (SANDBOX MODE):
+
+KARTU KREDIT TEST:
+└─ No: 4111 1111 1111 1111
+└─ Exp: 12/25
+└─ CVV: 123
+└─ OTP/Password: Sesuaikan dengan instruksi
+
+KARTU DECLINE (untuk test error):
+└─ No: 5555 5555 5555 4444
+└─ Exp: 12/25
+└─ CVV: 123
+
+════════════════════════════════════════════════════════════════
+
+📍 URL PEMBAYARAN:
+
+Main Page:        http://localhost/project_warga/warga/tagihan
+Riwayat:          http://localhost/project_warga/payment/history
+Dashboard:        http://localhost/project_warga/dashboard/warga
+
+════════════════════════════════════════════════════════════════
+
+📊 STATUS PEMBAYARAN:
+
+PENDING       - Menunggu pembayaran (form sudah dibuat)
+SETTLEMENT    - Pembayaran berhasil (tagihan otomatis Lunas)
+EXPIRED       - Waktu pembayaran habis
+CANCELLED     - User membatalkan pembayaran
+FAILED        - Pembayaran gagal
+UNKNOWN       - Status tidak diketahui
+
+════════════════════════════════════════════════════════════════
+
+✨ FITUR PEMBAYARAN:
+
+✅ Pilih Multiple Tagihan
+   └─ Warga bisa pilih beberapa tagihan sekaligus
+   └─ Total pembayaran otomatis terhitung
+
+✅ Checkbox & Select All
+   └─ Select all untuk memilih semua tagihan sekaligus
+   └─ Uncheck individual item
+
+✅ Validasi Otomatis
+   └─ Tombol "Bayar" disable jika tidak ada yang dipilih
+   └─ Alert jika tidak memilih tagihan
+
+✅ Email Notifikasi
+   └─ Warga input email untuk notifikasi pembayaran
+   └─ Midtrans akan kirim bukti transaksi ke email
+
+✅ Berbagai Metode Pembayaran
+   └─ Transfer Bank
+   └─ E-Wallet
+   └─ Kartu Kredit
+   └─ Cicilan
+   └─ QRIS
+   └─ Virtual Account
+
+✅ Auto Update Status
+   └─ Setelah pembayaran sukses, status otomatis "Lunas"
+   └─ Database pembayaran otomatis terupdate
+
+✅ Riwayat Transaksi
+   └─ Warga bisa lihat semua transaksi di "Riwayat Pembayaran"
+   └─ Tampilkan detail transaksi dengan modal
+
+✅ Dashboard Integration
+   └─ Di dashboard, tampilkan transaksi pembayaran terbaru
+   └─ Quick action untuk langsung bayar
+
+════════════════════════════════════════════════════════════════
+
+🔐 KEAMANAN:
+
+✅ Session-based Authentication
+   └─ Hanya warga yang login bisa akses pembayaran
+
+✅ ID Warga Verification
+   └─ Verifikasi id_warga dari session
+   └─ Hanya bisa bayar tagihan milik sendiri
+
+✅ Signature Verification
+   └─ Midtrans akan verify signature setiap transaksi
+   └─ Cegah transaksi tidak sah
+
+✅ Webhook Verification
+   └─ Webhook dari Midtrans di-verify dengan server key
+   └─ Hanya update status dari notifikasi resmi
+
+════════════════════════════════════════════════════════════════
+
+📧 EMAIL CONFIGURATION:
+
+Untuk enable email notification:
+
+1. Setup SMTP di PHP
+2. Update email template (opsional)
+3. Midtrans secara otomatis kirim notifikasi ke customer email
+
+Midtrans akan mengirim:
+- Email receipt pembayaran
+- Email status transaksi
+- Email notifikasi pembayaran sukses/gagal
+
+════════════════════════════════════════════════════════════════
+
+🎯 FLOW PEMBAYARAN LENGKAP:
+
+1. Warga Login
+   ↓
+2. Buka "Tagihan Saya"
+   ↓
+3. Pilih tagihan dengan checkbox
+   ↓
+4. Input email notifikasi
+   ↓
+5. Klik "Bayar Tagihan Terpilih"
+   ↓
+6. Redirect ke halaman Checkout
+   ↓
+7. Tampilkan ringkasan pembayaran
+   ↓
+8. Klik "Lanjut Pembayaran"
+   ↓
+9. Midtrans Snap Payment Form ditampilkan
+   ↓
+10. Warga pilih metode & lengkapi pembayaran
+    ↓
+11. Midtrans return status ke aplikasi
+    ↓
+12. Update pembayaran table & payment_transactions
+    ↓
+13. Tampilkan success message
+    ↓
+14. Redirect ke dashboard/tagihan
+    ↓
+15. Warga lihat transaksi di "Riwayat Pembayaran"
+
+════════════════════════════════════════════════════════════════
+
+🚀 READY TO USE!
+
+Semua fitur pembayaran sudah siap digunakan. Silakan test dengan login sebagai warga dan buat pembayaran! 
+
+Jika ada pertanyaan atau issue, check file:
+- MIDTRANS_SETUP.txt (untuk detail konfigurasi)
+- LOGIN_CREDENTIALS.txt (untuk test credentials)
+
+════════════════════════════════════════════════════════════════
